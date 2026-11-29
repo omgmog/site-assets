@@ -1,13 +1,20 @@
 #!/usr/bin/env node
-// Optimizes images in place. Re-runs safely: only overwrites when the
-// re-encoded file is actually smaller.
+// Optimizes images in place. Lossy re-encoding (PNG palette, JPEG) nearly
+// always shrinks a file again, so each file's hash after optimizing is kept in
+// images/.optimized.json and files matching it are skipped. An edited or new
+// image has a different hash and gets processed once.
 import { glob } from "glob";
 import sharp from "sharp";
 import { optimize } from "svgo";
 import fs from "node:fs/promises";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const IMAGES_DIR = "images";
+const MANIFEST = `${IMAGES_DIR}/.optimized.json`;
+
+const hash = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
+const manifest = JSON.parse(await fs.readFile(MANIFEST, "utf8").catch(() => "{}"));
 
 async function optimizeRaster(file) {
   const ext = path.extname(file).slice(1).toLowerCase();
@@ -42,8 +49,14 @@ async function optimizeSvg(file) {
   }
 }
 
-const files = await glob(`${IMAGES_DIR}/**/*.{png,jpg,jpeg,webp,svg}`);
+const files = (await glob(`${IMAGES_DIR}/**/*.{png,jpg,jpeg,webp,svg}`)).sort();
+const next = {};
 for (const file of files) {
-  if (file.endsWith(".svg")) await optimizeSvg(file);
-  else await optimizeRaster(file);
+  const current = hash(await fs.readFile(file));
+  if (manifest[file] !== current) {
+    if (file.endsWith(".svg")) await optimizeSvg(file);
+    else await optimizeRaster(file);
+  }
+  next[file] = hash(await fs.readFile(file));
 }
+await fs.writeFile(MANIFEST, JSON.stringify(next, null, 2) + "\n");
