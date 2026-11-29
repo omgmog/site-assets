@@ -20,5 +20,8 @@
     "postcss-preset-env": "^11.5.4",
     "sharp": "^0.35.4",
     "svgo": "^4.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
