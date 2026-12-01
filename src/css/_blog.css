@@ -2408,23 +2408,19 @@
 
 .lately__year { color: var(--on-feature-muted); }
 
-/* Platform chip. Colours are per platform slug; unknown platforms fall back to grey. */
-.chip {
+/* Platform tag on the Now page cards (not .chip, which is the share chip above). */
+.platform-tag {
   display: inline-block;
   margin-left: var(--space-2);
   padding: 0 .5em;
   border-radius: 999px;
-  background: var(--chip, var(--cat-tools));
-  color: var(--cat-badge-ink);
+  background: var(--yellow);
+  color: var(--black);
   font-size: var(--fs-meta);
   font-weight: 600;
   line-height: 1.6;
   white-space: nowrap;
 }
-.chip--switch, .chip--switch-2 { --chip: #ff4554; }
-.chip--pc { --chip: var(--cat-web); }
-.chip--playstation { --chip: #4da3ff; }
-.chip--xbox { --chip: var(--cat-data); }
 .lately__date { font-size: var(--fs-meta); color: var(--on-feature-muted); white-space: nowrap; }
 
 /* ---- Feature banner (VR page: link to Cardboctober) ----------------------- */
