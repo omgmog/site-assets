@@ -1118,6 +1118,20 @@
   @media (--sm) { grid-template-columns: minmax(0, 1fr); gap: var(--space-9); }
 }
 
+.thread-grid.thread-grid--2 {   /* doubled so it beats .prose ul/h3/p margins when used inside a post */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (--sm) { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+
+  /* compact cards; the lists also sit inside .prose, so drop its list margins */
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+  gap: var(--space-4);
+  & > li { margin: 0; padding: 0; }
+  .card { padding: var(--space-5); gap: var(--space-3); }
+  .card__title, .card__summary { margin: 0; }
+}
+
 /* ---- Homepage lower half: More topics tiles, Latest posts, Interactions. .post-list is shared with Archive, Category, Tag and LWAL. ---- */
 
 /* ---- More topics: linked tiles (badge, name, count) --------------------- */
